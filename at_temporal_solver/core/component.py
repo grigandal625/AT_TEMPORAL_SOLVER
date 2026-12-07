@@ -144,7 +144,7 @@ class ATTemporalSolver(ATComponent):
         auth_token_or_user_id = await self.get_user_id_or_token(auth_token, raize_on_failed=False)
         solver = self.get_solver(auth_token_or_user_id=auth_token_or_user_id)
         if clear_before:
-            solver.wm = WorkingMemory(solver.kb)
+            solver.wm = WorkingMemory(kb=solver.kb)
         for item in items:
             nf = NonFactor(
                 belief=item.get("belief", 50),
